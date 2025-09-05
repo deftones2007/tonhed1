@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ต้นเห็ดรีสอร์ทออนไลน์</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+    />
+    <style>
+      :root {
+        --primary-color: #FB6F92;
+        --secondary-color: #fb6f92;
+        --accent-color: #f8bbd0;
+        --light-color: #ffc2d1;
+        --dark-color: #ff8fab;
+        --danger-color: #e63946;
+        --warning-color: #f4a261;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Sarabun", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #ffc2d1 0%, #f8bbd0 100%);
+        min-height: 100vh;
+        color: #333;
+      }
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+      .site-header {
+        background: linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.7)), 
+                    url('https://images.pexels.com/photos/259463/pexels-photo-259463.jpeg?cs=srgb&dl=pexels-pixabay-259463.jpg&fm=jpg&_gl=1*1v4x9eq*_ga*MTg0MzU0NTI2NS4xNzU2MjYzOTU1*_ga_8JE65Q40S6*czE3NTY3OTQ3NjAkbzIkZzEkdDE3NTY3OTUwMzUkajI2JGwwJGgw');
+        background-size: cover;
+        background-position: center;
+        backdrop-filter: blur(5px);
+        border-radius: 15px;
+        padding: 20px;
+        margin-bottom: 30px;
+        box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+      }
+      h1 {
+        color: #79099c;
+        font-weight: 700;
+        text-align: center;
+        margin-bottom: 10px;
+        font-size: 2.8rem;
+        text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.8);
+        font-family: 'Sarabun', cursive;
+      }
+      .site-subtitle {
+        text-align: center;
+        color: #79099c;
+        font-style: italic;
+        margin-bottom: 20px;
+        text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
+      }
+      .auth-section {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-bottom: 15px;
+      }
+      .btn-custom {
+        border-radius: 30px;
+        padding: 8px 20px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+      .btn-outline-custom {
+        background: transparent;
+        border: 2px solid white;
+        color: white;
+      }
+      .btn-outline-custom:hover {
+        background: white;
+        color: var(--primary-color);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+      }
+      .btn-primary-custom {
+        background: var(--primary-color);
+        border: none;
+        color: white;
+      }
+      .btn-primary-custom:hover {
+        background: var(--dark-color);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+      }
+      .btn-success-custom {
+        background: var(--secondary-color);
+        border: none;
+        color: white;
+      }
+      .btn-success-custom:hover {
+        background: #c413e3;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+      }
+      .btn-danger-custom {
+        background: var(--danger-color);
+        border: none;
+        color: white;
+      }
+      .btn-danger-custom:hover {
+        background: #d62828;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+      }
+      .welcome-message {
+        text-align: right;
+        font-weight: 600;
+        color: #79099c;
+        font-size: 1.1rem;
+        margin-bottom: 10px;
+        text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
+      }
+      .user-menu {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+      }
+      .user-menu .btn-outline-custom {
+        color: #79099c;
+        border-color: #79099c;
+      }
+      .user-menu .btn-outline-custom:hover {
+        background: #79099c;
+        color: white;
+      }
+      .room-card {
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+      }
+      .room-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+      }
+      .carousel-item img {
+        height: 200px;
+        width: 100%;
+        object-fit: cover;
+        cursor: pointer;
+        transition: transform 0.3s ease;
+      }
+      .carousel-item img:hover {
+        transform: scale(1.05);
+      }
+      .room-card-body {
+        padding: 20px;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+      }
+      .room-title {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: var(--dark-color);
+        margin-bottom: 10px;
+      }
+      .room-description {
+        color: #555;
+        margin-bottom: 15px;
+        flex-grow: 1;
+      }
+      .room-price {
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: var(--primary-color);
+        margin-bottom: 15px;
+      }
+      .room-status {
+        display: inline-block;
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin-bottom: 15px;
+      }
+      .status-available {
+        background: var(--light-color);
+        color: var(--dark-color);
+      }
+      .status-booked {
+        background: #ffebee;
+        color: var(--danger-color);
+      }
+      .status-unavailable {
+        background: #e0e0e0;
+        color: #757575;
+      }
+      .btn-book {
+        background: var(--secondary-color);
+        border: none;
+        color: white;
+        border-radius: 30px;
+        padding: 10px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+      }
+      .btn-book:hover {
+        background: #c413e3;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+      }
+      .btn-book:disabled {
+        background: #cccccc;
+        cursor: not-allowed;
+        transform: none;
+        box-shadow: none;
+      }
+      .modal-content {
+        border-radius: 15px;
+        border: none;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      }
+      .modal-header {
+        background: var(--primary-color);
+        color: white;
+        border-radius: 15px 15px 0 0;
+        border-bottom: none;
+      }
+      .modal-title {
+        font-weight: 700;
+      }
+      .btn-close {
+        filter: brightness(0) invert(1);
+      }
+      .form-control {
+        border-radius: 10px;
+        border: 1px solid #ddd;
+        padding: 10px 15px;
+        transition: all 0.3s ease;
+      }
+      .form-control:focus {
+        border-color: var(--secondary-color);
+        box-shadow: 0 0 0 0.25rem rgba(218, 34, 255, 0.25);
+      }
+      .form-label {
+        font-weight: 600;
+        color: var(--dark-color);
+        margin-bottom: 5px;
+      }
+      #imageModal .modal-dialog {
+        max-width: 800px;
+      }
+      #imageModal .modal-content {
+        background: transparent;
+        box-shadow: none;
+      }
+      #imageModal img {
+        border-radius: 10px;
+        max-height: 80vh;
+        object-fit: contain;
+      }
+      /* ใบเสร็จสวยๆ */
+      #receiptContent {
+        font-family: "Sarabun", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        padding: 2rem;
+        border: 2px solid var(--accent-color);
+        border-radius: 15px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        background: linear-gradient(to bottom, #ffffff, #f9f9f9);
+        color: #333;
+        position: relative;
+        overflow: hidden;
+      }
+      #receiptContent::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 10px;
+        background: linear-gradient(90deg, var(--primary-color), var(--secondary-color), var(--accent-color));
+      }
+      #receiptContent h2 {
+        font-weight: 700;
+        margin-bottom: 1rem;
+        color: var(--primary-color);
+        text-align: center;
+        letter-spacing: 1px;
+        font-size: 1.8rem;
+      }
+      #receiptContent .header-logo {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-bottom: 1.5rem;
+      }
+      #receiptContent .header-logo svg {
+        width: 48px;
+        height: 48px;
+        margin-right: 15px;
+        fill: var(--primary-color);
+      }
+      #receiptContent p {
+        font-size: 1.1rem;
+        margin-bottom: 1rem;
+        border-bottom: 1px dashed #ddd;
+        padding-bottom: 0.8rem;
+        display: flex;
+        align-items: center;
+      }
+      #receiptContent p strong {
+        color: var(--primary-color);
+        width: 160px;
+        display: inline-block;
+      }
+      #receiptContent p svg.checkmark {
+        width: 16px;
+        height: 16px;
+        fill: #28a745;
+        margin-left: 10px;
+        flex-shrink: 0;
+      }
+      #receiptContent .footer-note {
+        margin-top: 1.5rem;
+        font-size: 1rem;
+        color: #666;
+        text-align: center;
+        border-top: 1px solid #ddd;
+        padding-top: 1rem;
+        font-style: italic;
+      }
+      .table {
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      }
+      .table thead th {
+        background: var(--primary-color);
+        color: white;
+        border: none;
+        font-weight: 600;
+      }
+      .alert-custom {
+        border-radius: 10px;
+        padding: 15px;
+        margin-bottom: 20px;
+        border-left: 5px solid;
+      }
+      .alert-error {
+        background-color: #ffebee;
+        border-left-color: var(--danger-color);
+        color: var(--danger-color);
+      }
+      .alert-success {
+        background-color: #e8f5e9;
+        border-left-color: #28a745;
+        color: #28a745;
+      }
+      .alert-info {
+        background-color: #e3f2fd;
+        border-left-color: #2196f3;
+        color: #2196f3;
+      }
+      .footer {
+        text-align: center;
+        margin-top: 40px;
+        padding: 20px;
+        color: #666;
+        font-size: 0.9rem;
+      }
+      /* Animation */
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .room-card {
+        animation: fadeIn 0.5s ease forwards;
+      }
+      .room-card:nth-child(1) { animation-delay: 0.1s; }
+      .room-card:nth-child(2) { animation-delay: 0.2s; }
+      .room-card:nth-child(3) { animation-delay: 0.3s; }
+      .room-card:nth-child(4) { animation-delay: 0.4s; }
+      .room-card:nth-child(5) { animation-delay: 0.5s; }
+      .room-card:nth-child(6) { animation-delay: 0.6s; }
+      /* Responsive */
+      @media (max-width: 768px) {
+        h1 {
+          font-size: 2rem;
+        }
+        
+        .room-card {
+          margin-bottom: 20px;
+        }
+        
+        .carousel-item img {
+          height: 180px;
+        }
+      }
+      
+      /* สำหรับปุ่มยกเลิกการจอง */
+      .btn-cancel {
+        background: var(--danger-color);
+        border: none;
+        color: white;
+        border-radius: 20px;
+        padding: 5px 12px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+      }
+      
+      .btn-cancel:hover {
+        background: #d62828;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+      
+      /* Modal สำหรับยืนยันการยกเลิก */
+      .confirm-cancel-modal .modal-content {
+        border-radius: 15px;
+        border: none;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      }
+      
+      .confirm-cancel-modal .modal-header {
+        background: var(--danger-color);
+        color: white;
+        border-radius: 15px 15px 0 0;
+        border-bottom: none;
+      }
+      
+      .confirm-cancel-modal .modal-body {
+        padding: 20px;
+        text-align: center;
+      }
+      
+      .confirm-cancel-modal .modal-footer {
+        justify-content: center;
+        gap: 15px;
+      }
+      
+      /* การแจ้งเตือนแบบลอย */
+      .notification {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        padding: 15px 20px;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        max-width: 350px;
+        animation: slideIn 0.3s ease forwards;
+      }
+      
+      @keyframes slideIn {
+        from { transform: translateX(100%); opacity: 0; }
+        to { transform: translateX(0); opacity: 1; }
+      }
+      
+      .notification-success {
+        background: #e8f5e9;
+        color: #2e7d32;
+        border-left: 5px solid #2e7d32;
+      }
+      
+      .notification-error {
+        background: #ffebee;
+        color: var(--danger-color);
+        border-left: 5px solid var(--danger-color);
+      }
+      
+      .notification-info {
+        background: #e3f2fd;
+        color: #2196f3;
+        border-left: 5px solid #2196f3;
+      }
+      
+      .notification-warning {
+        background: #fff8e1;
+        color: #ff8f00;
+        border-left: 5px solid #ff8f00;
+      }
+      
+      .notification-close {
+        margin-left: auto;
+        background: none;
+        border: none;
+        font-size: 1.2rem;
+        cursor: pointer;
+        color: inherit;
+        opacity: 0.7;
+      }
+      
+      .notification-close:hover {
+        opacity: 1;
+      }
+    </style>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <div class="site-header">
+        <div class="auth-section" id="authButtons">
+          <button
+            class="btn btn-outline-custom btn-custom"
+            data-bs-toggle="modal"
+            data-bs-target="#registerModal"
+          >
+            <i class="bi bi-person-plus"></i> สมัครสมาชิก
+          </button>
+          <button
+            class="btn btn-outline-custom btn-custom"
+            data-bs-toggle="modal"
+            data-bs-target="#loginModal"
+          >
+            <i class="bi bi-box-arrow-in-right"></i> เข้าสู่ระบบ
+          </button>
+          <a href="admin.html" class="btn btn-outline-custom btn-custom">
+            <i class="bi bi-shield-lock"></i> แอดมิน
+          </a>
+        </div>
+        <div id="welcomeMsg" class="welcome-message d-none"></div>
+        <div id="userMenu" class="user-menu d-none"></div>
+        <h1>ต้นเห็ดรีสอร์ทออนไลน์</h1>
+        <p class="site-subtitle">พักผ่อนสบาย กลิ่นอายธรรมชาติ</p>
+      </div>
+      <div id="rooms" class="row g-4"></div>
+      <!-- Register Modal -->
+      <div class="modal fade" id="registerModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <form id="registerForm">
+              <div class="modal-header">
+                <h5 class="modal-title"><i class="bi bi-person-plus"></i> สมัครสมาชิก</h5>
+                <button class="btn-close" data-bs-dismiss="modal"></button>
+              </div>
+              <div class="modal-body">
+                <div id="registerError" class="alert-custom alert-error d-none"></div>
+                <div class="mb-3">
+                  <label class="form-label">ชื่อ</label>
+                  <input type="text" class="form-control" id="regName" required />
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">อีเมล</label>
+                  <input
+                    type="email"
+                    class="form-control"
+                    id="regEmail"
+                    required
+                  />
+                  <div class="form-text">ตัวอย่าง: name@example.com</div>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">เบอร์โทร</label>
+                  <input type="tel" class="form-control" id="regPhone" required />
+                  <div class="form-text">ตัวเลข 10 หลัก เช่น 0812345678</div>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">รหัสผ่าน</label>
+                  <input
+                    type="password"
+                    class="form-control"
+                    id="regPassword"
+                    required
+                  />
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">ยืนยันรหัสผ่าน</label>
+                  <input
+                    type="password"
+                    class="form-control"
+                    id="regConfirmPassword"
+                    required
+                  />
+                </div>
+              </div>
+              <div class="modal-footer">
+                <button type="submit" class="btn btn-primary-custom btn-custom w-100">
+                  <i class="bi bi-check-circle"></i> สมัครสมาชิก
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+      <!-- Login Modal -->
+      <div class="modal fade" id="loginModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <form id="loginForm">
+              <div class="modal-header">
+                <h5 class="modal-title"><i class="bi bi-box-arrow-in-right"></i> เข้าสู่ระบบ</h5>
+                <button class="btn-close" data-bs-dismiss="modal"></button>
+              </div>
+              <div class="modal-body">
+                <div id="loginError" class="alert-custom alert-error d-none"></div>
+                <div class="mb-3">
+                  <label class="form-label">อีเมล</label>
+                  <input
+                    type="email"
+                    class="form-control"
+                    id="loginEmail"
+                    required
+                  />
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">รหัสผ่าน</label>
+                  <input
+                    type="password"
+                    class="form-control"
+                    id="loginPassword"
+                    required
+                  />
+                </div>
+              </div>
+              <div class="modal-footer">
+                <button type="submit" class="btn btn-success-custom btn-custom w-100">
+                  <i class="bi bi-box-arrow-in-right"></i> เข้าสู่ระบบ
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+      <!-- Booking Modal -->
+      <div class="modal fade" id="bookingModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <form id="bookingForm">
+              <div class="modal-header">
+                <h5 class="modal-title"><i class="bi bi-calendar-check"></i> จองห้อง: <span id="bookingRoomName"></span></h5>
+                <button class="btn-close" data-bs-dismiss="modal"></button>
+              </div>
+              <div class="modal-body">
+                <div id="bookingError" class="alert-custom alert-error d-none"></div>
+                <div class="mb-3">
+                  <label class="form-label">ชื่อ-นามสกุล</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="customerName"
+                    required
+                  />
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">เบอร์โทร</label>
+                  <input type="tel" class="form-control" id="customerPhone" required />
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">เช็คอิน</label>
+                  <input
+                    type="datetime-local"
+                    class="form-control"
+                    id="checkInDate"
+                    required
+                  />
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">เช็คเอาท์</label>
+                  <input
+                    type="datetime-local"
+                    class="form-control"
+                    id="checkOutDate"
+                    required
+                  />
+                </div>
+              </div>
+              <div class="modal-footer">
+                <button type="submit" class="btn btn-success-custom btn-custom w-100">
+                  <i class="bi bi-check-circle"></i> ยืนยันการจอง
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+      <!-- Image Modal -->
+      <div class="modal fade" id="imageModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content p-2 bg-transparent border-0">
+            <button
+              type="button"
+              class="btn-close btn-close-white position-absolute top-0 end-0 m-2"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+            <img id="imageModalSrc" src="" alt="ภาพห้องพัก" />
+          </div>
+        </div>
+      </div>
+      <!-- Receipt Modal -->
+      <div
+        class="modal fade"
+        id="receiptModal"
+        tabindex="-1"
+        aria-hidden="true"
+        data-bs-backdrop="static"
+        data-bs-keyboard="false"
+      >
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content p-4">
+            <div class="modal-header">
+              <h5 class="modal-title"><i class="bi bi-receipt"></i> ใบเสร็จการจองห้องพัก</h5>
+              <button
+                type="button"
+                class="btn-close"
+                id="closeReceiptBtn"
+                aria-label="Close"
+              ></button>
+            </div>
+            <div class="modal-body d-flex justify-content-center">
+              <div id="receiptContent">
+                </div>
+            </div>
+            <div class="modal-footer">
+              <button id="printReceiptBtn" class="btn btn-primary-custom btn-custom">
+                <i class="bi bi-printer"></i> พิมพ์ใบเสร็จ
+              </button>
+              <button id="closeReceiptBtn2" class="btn btn-outline-custom btn-custom">
+                <i class="bi bi-x-circle"></i> ปิดใบเสร็จ
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- History Modal -->
+      <div class="modal fade" id="historyModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title"><i class="bi bi-clock-history"></i> ประวัติการจองของฉัน</h5>
+              <button class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+              <div class="table-responsive">
+                <table class="table table-striped">
+                  <thead>
+                    <tr>
+                      <th>ห้องที่จอง</th>
+                      <th>วันที่เช็คอิน</th>
+                      <th>จำนวนคืน</th>
+                      <th>ราคารวม</th>
+                      <th>การจัดการ</th>
+                    </tr>
+                  </thead>
+                  <tbody id="historyTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button class="btn btn-outline-custom btn-custom" data-bs-dismiss="modal">
+                <i class="bi bi-x-circle"></i> ปิด
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Confirm Cancel Modal -->
+      <div class="modal fade confirm-cancel-modal" id="confirmCancelModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title"><i class="bi bi-exclamation-triangle"></i> ยืนยันการยกเลิกการจอง</h5>
+              <button class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+              <p>คุณแน่ใจหรือไม่ที่ต้องการยกเลิกการจองห้อง <strong id="cancelRoomName"></strong>?</p>
+              <p class="text-muted">การยกเลิกการจองไม่สามารถกู้คืนได้</p>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-outline-custom btn-custom" data-bs-dismiss="modal">
+                <i class="bi bi-x-circle"></i> ไม่ยกเลิก
+              </button>
+              <button type="button" class="btn btn-danger-custom btn-custom" id="confirmCancelBtn">
+                <i class="bi bi-check-circle"></i> ยืนยันการยกเลิก
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Success Alert -->
+      <div id="successAlert" class="alert-custom alert-success d-none position-fixed top-0 start-50 translate-middle-x mt-3" style="z-index: 9999;">
+        <i class="bi bi-check-circle-fill"></i> <span id="successMessage"></span>
+      </div>
+      
+      <div class="footer">
+        <p>&copy; 2023 ต้นเห็ดรีสอร์ทออนไลน์ | สงวนลิขสิทธิ์</p>
+      </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      const roomsContainer = document.getElementById("rooms");
+      const bookingForm = document.getElementById("bookingForm");
+      const bookingRoomName = document.getElementById("bookingRoomName");
+      const registerForm = document.getElementById("registerForm");
+      const loginForm = document.getElementById("loginForm");
+      const authButtons = document.getElementById("authButtons");
+      const welcomeMsg = document.getElementById("welcomeMsg");
+      const userMenu = document.getElementById("userMenu");
+      const imageModal = new bootstrap.Modal(document.getElementById("imageModal"));
+      const imageModalSrc = document.getElementById("imageModalSrc");
+      const receiptModalEl = document.getElementById("receiptModal");
+      const receiptModal = new bootstrap.Modal(receiptModalEl);
+      const receiptContent = document.getElementById("receiptContent");
+      const historyModal = new bootstrap.Modal(document.getElementById("historyModal"));
+      const historyTableBody = document.getElementById("historyTableBody");
+      const confirmCancelModal = new bootstrap.Modal(document.getElementById("confirmCancelModal"));
+      const cancelRoomName = document.getElementById("cancelRoomName");
+      const confirmCancelBtn = document.getElementById("confirmCancelBtn");
+      const successAlert = document.getElementById("successAlert");
+      const successMessage = document.getElementById("successMessage");
+      const registerError = document.getElementById("registerError");
+      const loginError = document.getElementById("loginError");
+      const bookingError = document.getElementById("bookingError");
+      let roomToBook = null;
+      let bookingToCancel = null;
+      
+      // ฟังก์ชันตรวจสอบอีเมล
+      function validateEmail(email) {
+        const re = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+        return re.test(String(email).toLowerCase());
+      }
+      
+      // ฟังก์ชันตรวจสอบเบอร์โทรศัพท์
+      function validatePhoneNumber(phone) {
+        const re = /^[0-9]{10}$/;
+        return re.test(phone);
+      }
+      
+      // ฟังก์ชันแสดงข้อความผิดพลาด
+      function showError(element, message) {
+        element.textContent = message;
+        element.classList.remove('d-none');
+      }
+      
+      // ฟังก์ชันซ่อนข้อความผิดพลาด
+      function hideError(element) {
+        element.classList.add('d-none');
+      }
+      
+      // ฟังก์ชันแสดงข้อความสำเร็จ
+      function showSuccess(message) {
+        successMessage.textContent = message;
+        successAlert.classList.remove('d-none');
+        setTimeout(() => {
+          successAlert.classList.add('d-none');
+        }, 3000);
+      }
+      
+      // ฟังก์ชันแสดงการแจ้งเตือน
+      function showNotification(message, type = 'info') {
+        // สร้าง element สำหรับการแจ้งเตือน
+        const notification = document.createElement('div');
+        notification.className = `notification notification-${type}`;
+        
+        // กำหนดไอคอนตามประเภท
+        let icon = '';
+        switch(type) {
+            case 'success':
+                icon = '<i class="bi bi-check-circle-fill"></i>';
+                break;
+            case 'error':
+                icon = '<i class="bi bi-exclamation-circle-fill"></i>';
+                break;
+            case 'warning':
+                icon = '<i class="bi bi-exclamation-triangle-fill"></i>';
+                break;
+            default:
+                icon = '<i class="bi bi-info-circle-fill"></i>';
+        }
+        
+        // สร้าง HTML สำหรับการแจ้งเตือน
+        notification.innerHTML = `
+            ${icon}
+            <span>${message}</span>
+            <button class="notification-close">&times;</button>
+        `;
+        
+        // เพิ่มเข้าไปใน body
+        document.body.appendChild(notification);
+        
+        // เพิ่ม event listener สำหรับปุ่มปิด
+        notification.querySelector('.notification-close').addEventListener('click', () => {
+            notification.remove();
+        });
+        
+        // ลบอัตโนมัติหลังจาก 5 วินาที
+        setTimeout(() => {
+            notification.remove();
+        }, 5000);
+      }
+      
+      // ฟังก์ชันส่งข้อมูลไปยังแอดมิน
+      function sendToAdmin(action, data) {
+        // สร้างข้อมูลที่จะส่ง
+        const adminData = {
+            action: action,
+            data: data,
+            timestamp: new Date().toISOString()
+        };
+        
+        // บันทึกลง localStorage
+        const adminNotifications = JSON.parse(localStorage.getItem('adminNotifications') || '[]');
+        adminNotifications.push(adminData);
+        localStorage.setItem('adminNotifications', JSON.stringify(adminNotifications));
+        
+        // ส่ง event ให้แอดมินรับทราบ (ถ้าหน้าแอดมินเปิดอยู่)
+        if (window.opener && window.opener.location.href.includes('admin.html')) {
+            window.opener.postMessage(adminData, '*');
+        }
+      }
+      
+      // ฟังก์ชันตรวจสอบการยกเลิกจากแอดมิน
+      function checkAdminCancellation() {
+        const adminActions = JSON.parse(localStorage.getItem('adminActions') || '[]');
+        
+        if (adminActions.length > 0) {
+            // ตรวจสอบการกระทำของแอดมิน
+            adminActions.forEach(action => {
+                if (action.type === 'cancel' && action.status === 'pending') {
+                    // แสดงการแจ้งเตือนว่าแอดมินยกเลิกการจอง
+                    showNotification(`แอดมินได้ยกเลิกการจองห้อง ${action.roomName} ของคุณแล้ว`, 'warning');
+                    
+                    // อัปเดตสถานะการจอง
+                    const bookingHistory = JSON.parse(localStorage.getItem('bookingHistory') || '[]');
+                    const bookingIndex = bookingHistory.findIndex(b => b.id === action.bookingId);
+                    
+                    if (bookingIndex !== -1) {
+                        bookingHistory[bookingIndex].status = 'cancelled';
+                        bookingHistory[bookingIndex].cancelledBy = 'admin';
+                        bookingHistory[bookingIndex].cancelledAt = new Date().toISOString();
+                        localStorage.setItem('bookingHistory', JSON.stringify(bookingHistory));
+                    }
+                    
+                    // อัปเดตสถานะห้อง
+                    const rooms = JSON.parse(localStorage.getItem('rooms') || '[]');
+                    const roomIndex = rooms.findIndex(r => r.id === action.roomId);
+                    
+                    if (roomIndex !== -1) {
+                        rooms[roomIndex].status = 'ว่าง';
+                        localStorage.setItem('rooms', JSON.stringify(rooms));
+                        renderRooms();
+                    }
+                    
+                    // อัปเดตสถานะการกระทำ
+                    action.status = 'processed';
+                }
+            });
+            
+            // บันทึกการเปลี่ยนแปลง
+            localStorage.setItem('adminActions', JSON.stringify(adminActions));
+            
+            // รีเฟรชข้อมูลประวัติการจอง
+            const user = JSON.parse(localStorage.getItem('user'));
+            if (user && historyModal._isShown) {
+                showBookingHistory();
+            }
+        }
+      }
+      
+      // ตรวจสอบการยกเลิกจากแอดมินทุก 5 วินาที
+      setInterval(checkAdminCancellation, 5000);
+      
+      // ข้อมูลห้องพักตัวอย่าง
+      let rooms = [
+        {
+          id: 1,
+          name: "ห้องพักหมายเลข 1",
+          price: 700,
+          status: "ว่าง",
+          description: "WI-FIฟรี โทรทัศน์ น้ำดื่มฟรี เครื่องปรับอากาศและที่จอดรถฟรี",
+          images: [
+            "https://images.pexels.com/photos/1743229/pexels-photo-1743229.jpeg?cs=srgb&dl=pexels-fotoaibe-1743229.jpg&fm=jpg&_gl=1*cxkkii*_ga*MTg0MzU0NTI2NS4xNzU2MjYzOTU1*_ga_8JE65Q40S6*czE3NTYyNjM5NTUkbzEkZzEkdDE3NTYyNjQwMzIkajQzJGwwJGgw",
+            "https://images.pexels.com/photos/1743231/pexels-photo-1743231.jpeg?cs=srgb&dl=pexels-fotoaibe-1743231.jpg&fm=jpg&_gl=1*1icgcx4*_ga*MTg0MzU0NTI2NS4xNzU2MjYzOTU1*_ga_8JE65Q40S6*czE3NTYyNjM5NTUkbzEkZzEkdDE3NTYyNjQwOTgkajU5JGwwJGgw",
+          ],
+        },
+        {
+          id: 2,
+          name: "ห้องพักหมายเลข 2",
+          price: 700,
+          status: "จองแล้ว",
+          description: "WI-FIฟรี โทรทัศน์ น้ำดื่มฟรี เครื่องปรับอากาศและที่จอดรถฟรี",
+          images: [
+            "https://images.pexels.com/photos/7061059/pexels-photo-7061059.jpeg?cs=srgb&dl=pexels-heyho-7061059.jpg&fm=jpg&_gl=1*1s6wsjx*_ga*MTg0MzU0NTI2NS4xNzU2MjYzOTU1*_ga_8JE65Q40S6*czE3NTYyNjM5NTUkbzEkZzEkdDE3NTYyNjQxODckajU5JGwwJGgw",
+            "https://images.pexels.com/photos/7061063/pexels-photo-7061063.jpeg?cs=srgb&dl=pexels-heyho-7061063.jpg&fm=jpg&_gl=1*t17f4f*_ga*MTg0MzU0NTI2NS4xNzU2MjYzOTU1*_ga_8JE65Q40S6*czE3NTYyNjM5NTUkbzEkZzEkdDE3NTYyNjQyMzYkajEwJGwwJGgw",
+          ],
+        },
+        {
+          id: 3,
+          name: "ห้องพักหมายเลข 3",
+          price: 700,
+          status: "ว่าง",
+          description: "WI-FIฟรี โทรทัศน์ น้ำดื่มฟรี เครื่องปรับอากาศและที่จอดรถฟรี",
+          images: [
+            "https://images.pexels.com/photos/6956841/pexels-photo-6956841.jpeg?cs=srgb&dl=pexels-heyho-6956841.jpg&fm=jpg&_gl=1*17ir02l*_ga*MTg0MzU0NTI2NS4xNzU2MjYzOTU1*_ga_8JE65Q40S6*czE3NTYyNjM5NTUkbzEkZzEkdDE3NTYyNjYwNDMkajM5JGwwJGgw",
+            "https://images.pexels.com/photos/6956853/pexels-photo-6956853.jpeg?cs=srgb&dl=pexels-heyho-6956853.jpg&fm=jpg&_gl=1*1psjnwf*_ga*MTg0MzU0NTI2NS4xNzU2MjYzOTU1*_ga_8JE65Q40S6*czE3NTYyNjM5NTUkbzEkZzEkdDE3NTYyNjYwOTAkajU5JGwwJGgw",
+          ],
+        },
+        {
+          id: 4,
+          name: "ห้องพักหมายเลข 4",
+          price: 700,
+          status: "ว่าง",
+          description: "WI-FIฟรี โทรทัศน์ น้ำดื่มฟรี เครื่องปรับอากาศและที่จอดรถฟรี",
+          images: [
+            "https://images.pexels.com/photos/7045360/pexels-photo-7045360.jpeg?cs=srgb&dl=pexels-heyho-7045360.jpg&fm=jpg&_gl=1*1ndru1c*_ga*MTg0MzU0NTI2NS4xNzU2MjYzOTU1*_ga_8JE65Q40S6*czE3NTYyNjYxNDIkajckbDAkaDA.",
+            "https://images.pexels.com/photos/7045354/pexels-photo-7045354.jpeg?cs=srgb&dl=pexels-heyho-7045354.jpg&fm=jpg&_gl=1*10rrgvy*_ga*MTg0MzU0NTI2NS4xNzU2MjYzOTU1*_ga_8JE65Q40S6*czE3NTYyNjYxODQkajQzJGwwJGgw",
+          ],
+        },
+        {
+          id: 5,
+          name: "ห้องพักหมายเลข 5",
+          price: 700,
+          status: "ว่าง",
+          description: "WI-FIฟรี โทรทัศน์ น้ำดื่มฟรี เครื่องปรับอากาศและที่จอดรถฟรี",
+          images: [
+            "https://images.pexels.com/photos/6920600/pexels-photo-6920600.jpeg?cs=srgb&dl=pexels-heyho-6920600.jpg&fm=jpg&_gl=1*13zaqgm*_ga*MTg0MzU0NTI2NS4xNzU2MjYzOTU1*_ga_8JE65Q40S6*czE3NTYyNjM5NTUkbzEkZzEkdDE3NTYyNjYyMjlkajU5JGwwJGgw",
+            "https://images.pexels.com/photos/6920604/pexels-photo-6920604.jpeg?cs=srgb&dl=pexels-heyho-6920604.jpg&fm=jpg&_gl=1*tx0dbo*_ga*MTg0MzU0NTI2NS4xNzU2MjYzOTU1*_ga_8JE65Q40S6*czE3NTYyNjM5NTUkbzEkZzEkdDE3NTYyNjYyNDAkajQ4JGwwJGgw",
+          ],
+        },
+        {
+          id: 6,
+          name: "ห้องพักหมายเลข 6",
+          price: 700,
+          status: "ว่าง",
+          description: "WI-FIฟรี โทรทัศน์ น้ำดื่มฟรี เครื่องปรับอากาศและที่จอดรถฟรี",
+          images: [
+            "https://images.pexels.com/photos/7031736/pexels-photo-7031736.jpeg?cs=srgb&dl=pexels-heyho-7031736.jpg&fm=jpg&_gl=1*fwslsu*_ga*MTg0MzU0NTI2NS4xNzU2MjYzOTU1*_ga_8JE65Q40S6*czE3NTYyNjM5NTUkbzEkZzEkdDE3NTYyNjY3NTQkajQ5JGwwJGgw",
+            "https://images.pexels.com/photos/6527036/pexels-photo-6527036.jpeg?cs=srgb&dl=pexels-heyho-6527036.jpg&fm=jpg&_gl=1*1geplyg*_ga*MTg0MzU0NTI2NS4xNzU2MjYzOTU1*_ga_8JE65Q40S6*czE3NTYyNjM5NTUkbzEkZzEkdDE3NTYyNjYzNTAkajYkbDAkaDA.",
+          ],
+        },
+        {
+          id: 7,
+          name: "ห้องพักหมายเลข 7",
+          price: 700,
+          status: "ว่าง",
+          description: "WI-FIฟรี โทรทัศน์ น้ำดื่มฟรี เครื่องปรับอากาศและที่จอดรถฟรี",
+          images: [
+            "https://images.pexels.com/photos/6588581/pexels-photo-6588581.jpeg?cs=srgb&dl=pexels-heyho-6588581.jpg&fm=jpg&_gl=1*tg4h84*_ga*MTg0MzU0NTI2NS4xNzU2MjYzOTU1*_ga_8JE65Q40S6*czE3NTYyNjM5NTUkbzEkZzEkdDE3NTYyNjY5MzhkajE3JGwwJGgw",
+            "https://images.pexels.com/photos/6588571/pexels-photo-6588571.jpeg?cs=srgb&dl=pexels-heyho-6588571.jpg&fm=jpg&_gl=1*1m0sxc9*_ga*MTg0MzU0NTI2NS4xNzU2MjYzOTU1*_ga_8JE65Q40S6*czE3NTYyNjM5NTUkbzEkZzEkdDE3NTYyNjY5ODdkjM2JGwwJGgw",
+          ],
+        },
+        {
+          id: 8,
+          name: "ห้องพักหมายเลข 8",
+          price: 700,
+          status: "ไม่ว่าง",
+          description: "WI-FIฟรี โทรทัศน์ น้ำดื่มฟรี เครื่องปรับอากาศและที่จอดรถฟรี",
+          images: [
+            "https://images.pexels.com/photos/33197289/pexels-photo-33197289.jpeg?cs=srgb&dl=pexels-louie-alma-2154387078-33197289.jpg&fm=jpg&_gl=1*buc4t4*_ga*MTg0MzU0NTI2NS4xNzU2MjYzOTU1*_ga_8JE65Q40S6*czE3NTYyNjM5NTUkbzEkZzEkdDE3NTYyNjcwNTIkajU5JGwwJGgw",
+            "https://images.pexels.com/photos/33197292/pexels-photo-33197292.jpeg?cs=srgb&dl=pexels-louie-alma-2154387078-33197292.jpg&fm=jpg&_gl=1*wfdcft*_ga*MTg0MzU0NTI2NS4xNzU2MjYzOTU1*_ga_8JE65Q40S6*czE3NTYyNjM5NTUkbzEkZzEkdDE3NTYyNjcwNzMkajM4JGwwJGgw",
+          ],
+        },
+        {
+          id: 9,
+          name: "ห้องพักหมายเลข 9",
+          price: 700,
+          status: "ว่าง",
+          description: "WI-FIฟรี โทรทัศน์ น้ำดื่มฟรี เครื่องปรับอากาศและที่จอดรถฟรี",
+          images: [
+            "https://images.pexels.com/photos/7546636/pexels-photo-7546636.jpeg?cs=srgb&dl=pexels-heyho-7546636.jpg&fm=jpg&_gl=1*twmvon*_ga*MTg0MzU0NTI2NS4xNzU2MjYzOTU1*_ga_8JE65Q40S6*czE3NTYyNjM5NTUkbzEkZzEkdDE3NTYyNjcxMTNkajU5JGwwJGgw",
+            "https://images.pexels.com/photos/7546643/pexels-photo-7546643.jpeg?cs=srgb&dl=pexels-heyho-7546643.jpg&fm=jpg&_gl=1*ugb8st*_ga*MTg0MzU0NTI2NS4xNzU2MjYzOTU1*_ga_8JE65Q40S6*czE3NTYyNjM5NTUkbzEkZzEkdDE3NTYyNjcxNTAkajIyJGwwJGgw",
+          ],
+        },
+        {
+          id: 10,
+          name: "ห้องพักหมายเลข 10",
+          price: 700,
+          status: "ไม่ว่าง",
+          description: "WI-FIฟรี โทรทัศน์ น้ำดื่มฟรี เครื่องปรับอากาศและที่จอดรถฟรี",
+          images: [
+            "https://images.pexels.com/photos/7587772/pexels-photo-7587772.jpeg?cs=srgb&dl=pexels-heyho-7587772.jpg&fm=jpg&_gl=1*1af63mg*_ga*MTg0MzU0NTI2NS4xNzU2MjYzOTU1*_ga_8JE65Q40S6*czE3NTYyNjM5NTUkbzEkZzEkdDE3NTYyNjc0MDZkajM5JGwwJGgw",
+            "https://images.pexels.com/photos/7587777/pexels-photo-7587777.jpeg?cs=srgb&dl=pexels-heyho-7587777.jpg&fm=jpg&_gl=1*1jajw5c*_ga*MTg0MzU0NTI2NS4xNzU2MjYzOTU1*_ga_8JE65Q40S6*czE3NTYyNjM5NTUkbzEkZzEkdDE3NTYyNjc0MzhkajM5JGwwJGgw",
+          ],
+        },
+        {
+          id: 11,
+          name: "ห้องพักหมายเลข 11",
+          price: 700,
+          status: "ว่าง",
+          description: "WI-FIฟรี โทรทัศน์ น้ำดื่มฟรี เครื่องปรับอากาศและที่จอดรถฟรี",
+          images: [
+            "https://images.pexels.com/photos/7587742/pexels-photo-7587742.jpeg?cs=srgb&dl=pexels-heyho-7587742.jpg&fm=jpg&_gl=1*18aipbd*_ga*MTg0MzU0NTI2NS4xNzU2MjYzOTU1*_ga_8JE65Q40S6*czE3NTYyNjM5NTUkbzEkZzEkdDE3NTYyNjc0MTRkajMxJGwwJGgw",
+            "https://images.pexels.com/photos/7587750/pexels-photo-7587750.jpeg?cs=srgb&dl=pexels-heyho-7587750.jpg&fm=jpg&_gl=1*16n1c7x*_ga*MTg0MzU0NTI2NS4xNzU2MjYzOTU1*_ga_8JE65Q40S6*czE3NTYyNjM5NTUkbzEkZzEkdDE3NTYyNjc0MzVkajEwJGwwJGgw",
+          ],
+        },
+        {
+          id: 12,
+          name: "ห้องพักหมายเลข 12",
+          price: 700,
+          status: "ว่าง",
+          description: "WI-FIฟรี โทรทัศน์ น้ำดื่มฟรี เครื่องปรับอากาศและที่จอดรถฟรี",
+          images: [
+            "https://images.pexels.com/photos/7031718/pexels-photo-7031718.jpeg?cs=srgb&dl=pexels-heyho-7031718.jpg&fm=jpg&_gl=1*1hsihr1*_ga*MTg0MzU0NTI2NS4xNzU2MjYzOTU1*_ga_8JE65Q40S6*czE3NTYyNjM5NTUkbzEkZzEkdDE3NTYyNjkxMzJkajEkbDAkaDA.",
+            "https://images.pexels.com/photos/7031710/pexels-photo-7031710.jpeg?cs=srgb&dl=pexels-heyho-7031710.jpg&fm=jpg&_gl=1*1cbnkzx*_ga*MTg0MzU0NTI2NS4xNzU2MjYzOTU1*_ga_8JE65Q40S6*czE3NTYyNjM5NTUkbzEkZzEkdDE3NTYyNjkxODdkjMzJGwwJGgw",
+          ],
+        },
+        {
+          id: 13,
+          name: "ห้องพักหมายเลข 13",
+          price: 700,
+          status: "ว่าง",
+          description: "WI-FIฟรี โทรทัศน์ น้ำดื่มฟรี เครื่องปรับอากาศและที่จอดรถฟรี",
+          images: [
+            "https://images.pexels.com/photos/7061070/pexels-photo-7061070.jpeg?cs=srgb&dl=pexels-heyho-7061070.jpg&fm=jpg&_gl=1*skdpyn*_ga*MTg0MzU0NTI2NS4xNzU2MjYzOTU1*_ga_8JE65Q40S6*czE3NTYyNjM5NTUkbzEkZzEkdDE3NTYyNjc1NTNkajU5JGwwJGgw",
+            "https://images.pexels.com/photos/7061063/pexels-photo-7061063.jpeg?cs=srgb&dl=pexels-heyho-7061063.jpg&fm=jpg&_gl=1*kmvqak*_ga*MTg0MzU0NTI2NS4xNzU2MjYzOTU1*_ga_8JE65Q40S6*czE3NTYyNjM5NTUkbzEkZzEkdDE3NTYyNjc2MjBkajYwJGwwJGgw",
+          ],
+        },
+        {
+          id: 14,
+          name: "ห้องพักหมายเลข 14",
+          price: 700,
+          status: "ว่าง",
+          description: "WI-FIฟรี โทรทัศน์ น้ำดื่มฟรี เครื่องปรับอากาศและที่จอดรถฟรี",
+          images: [
+            "https://images.pexels.com/photos/7533756/pexels-photo-7533756.jpeg?cs=srgb&dl=pexels-heyho-7533756.jpg&fm=jpg&_gl=1*cnueg0*_ga*MTg0MzU0NTI2NS4xNzU2MjYzOTU1*_ga_8JE65Q40S6*czE3NTYyNjM5NTUkbzEkZzEkdDE3NTYyNjc5NzVkajU5JGwwJGgw",
+            "https://images.pexels.com/photos/7533759/pexels-photo-7533759.jpeg?cs=srgb&dl=pexels-heyho-7533759.jpg&fm=jpg&_gl=1*l1ij9r*_ga*MTg0MzU0NTI2NS4xNzU2MjYzOTU1*_ga_8JE65Q40S6*czE3NTYyNjM5NTUkbzEkZzEkdDE3NTYyNjc5ODRkajUwJGwwJGgw",
+          ],
+        },
+        {
+          id: 15,
+          name: "ห้องพักหมายเลข 15",
+          price: 700,
+          status: "ว่าง",
+          description: "WI-FIฟรี โทรทัศน์ น้ำดื่มฟรี เครื่องปรับอากาศและที่จอดรถฟรี",
+          images: [
+            "https://images.pexels.com/photos/27562196/pexels-photo-27562196.png?cs=srgb&dl=pexels-ansar-muhammad-380085065-27562196.jpg&fm=jpg&_gl=1*1ja00m2*_ga*MTg0MzU0NTI2NS4xNzU2MjYzOTU1*_ga_8JE65Q40S6*czE3NTYyNjM5NTUkbzEkZzEkdDE3NTYyNjgyOTNkajU5JGwwJGgw",
+            "https://images.pexels.com/photos/27562195/pexels-photo-27562195.png?cs=srgb&dl=pexels-ansar-muhammad-380085065-27562195.jpg&fm=jpg&_gl=1*1pginz*_ga*MTg0MzU0NTI2NS4xNzU2MjYzOTU1*_ga_8JE65Q40S6*czE3NTYyNjM5NTUkbzEkZzEkdDE3NTYyNjgzNDJkajEwJGwwJGgw",
+          ],
+        },
+      ];
+      
+      function renderRooms() {
+        roomsContainer.innerHTML = "";
+        rooms.forEach((room) => {
+          const col = document.createElement("div");
+          col.className = "col-md-4 col-lg-3";
+          let statusClass = "";
+          if (room.status === "ว่าง") {
+            statusClass = "status-available";
+          } else if (room.status === "จองแล้ว") {
+            statusClass = "status-booked";
+          } else {
+            statusClass = "status-unavailable";
+          }
+          
+          let btnBook = "";
+          if (room.status === "ว่าง") {
+            btnBook = `<button class="btn btn-book w-100 mt-2 btn-book" data-id="${room.id}"><i class="bi bi-calendar-check"></i> จองห้องนี้</button>`;
+          } else {
+            btnBook = `<button class="btn btn-secondary w-100 mt-2" disabled><i class="bi bi-x-circle"></i> ไม่ว่าง</button>`;
+          }
+          
+          col.innerHTML = `
+            <div class="room-card">
+              <div id="carousel${room.id}" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-inner">
+                  ${room.images
+                    .map(
+                      (img, idx) => `
+                      <div class="carousel-item${idx === 0 ? " active" : ""}">
+                        <img src="${img}" class="d-block" alt="Room Image" />
+                      </div>`
+                    )
+                    .join("")}
+                </div>
+                <button
+                  class="carousel-control-prev"
+                  type="button"
+                  data-bs-target="#carousel${room.id}"
+                  data-bs-slide="prev"
+                >
+                  <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                  <span class="visually-hidden">ก่อนหน้า</span>
+                </button>
+                <button
+                  class="carousel-control-next"
+                  type="button"
+                  data-bs-target="#carousel${room.id}"
+                  data-bs-slide="next"
+                >
+                  <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                  <span class="visually-hidden">ถัดไป</span>
+                </button>
+              </div>
+              <div class="room-card-body">
+                <h5 class="room-title">${room.name}</h5>
+                <span class="room-status ${statusClass}">${room.status}</span>
+                <p class="room-description">${room.description}</p>
+                <p class="room-price"><i class="bi bi-currency-exchange"></i> ${room.price.toLocaleString()} บาท/คืน</p>
+                ${btnBook}
+              </div>
+            </div>
+          `;
+          roomsContainer.appendChild(col);
+        });
+        
+        // เพิ่ม event จองห้อง
+        document.querySelectorAll(".btn-book").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            const user = JSON.parse(localStorage.getItem("user"));
+            if (!user) {
+              alert("กรุณาเข้าสู่ระบบเพื่อทำการจอง");
+              return;
+            }
+            const id = e.target.getAttribute("data-id");
+            roomToBook = rooms.find((r) => r.id == id);
+            bookingRoomName.textContent = roomToBook.name;
+            // เติมชื่อและเบอร์ถ้า user logged in
+            if (user) {
+              document.getElementById("customerName").value = user.name;
+              document.getElementById("customerPhone").value = user.phone;
+            } else {
+              document.getElementById("customerName").value = "";
+              document.getElementById("customerPhone").value = "";
+            }
+            const bookingModal = new bootstrap.Modal(
+              document.getElementById("bookingModal")
+            );
+            bookingModal.show();
+          });
+        });
+        
+        // เพิ่ม event click เปิดภาพขยาย
+        document.querySelectorAll(".carousel-item img").forEach((img) => {
+          img.addEventListener("click", (e) => {
+            imageModalSrc.src = e.target.src;
+            imageModal.show();
+          });
+        });
+      }
+      
+      registerForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        hideError(registerError);
+        
+        const name = document.getElementById("regName").value.trim();
+        const email = document.getElementById("regEmail").value.trim();
+        const phone = document.getElementById("regPhone").value.trim();
+        const password = document.getElementById("regPassword").value;
+        const confirmPassword = document.getElementById("regConfirmPassword").value;
+        
+        // ตรวจสอบความถูกต้องของข้อมูล
+        if (!name) {
+          showError(registerError, "กรุณากรอกชื่อ");
+          return;
+        }
+        
+        if (!validateEmail(email)) {
+          showError(registerError, "รูปแบบอีเมลไม่ถูกต้อง");
+          return;
+        }
+        
+        if (!validatePhoneNumber(phone)) {
+          showError(registerError, "เบอร์โทรศัพท์ต้องเป็นตัวเลข 10 หลัก");
+          return;
+        }
+        
+        if (password.length < 6) {
+          showError(registerError, "รหัสผ่านต้องมีความยาวอย่างน้อย 6 ตัวอักษร");
+          return;
+        }
+        
+        if (password !== confirmPassword) {
+          showError(registerError, "รหัสผ่านไม่ตรงกัน");
+          return;
+        }
+        
+        let users = JSON.parse(localStorage.getItem("users")) || [];
+        if (users.find((u) => u.email === email)) {
+          showError(registerError, "อีเมลนี้ถูกใช้งานแล้ว");
+          return;
+        }
+        
+        users.push({ name, email, phone, password });
+        localStorage.setItem("users", JSON.stringify(users));
+        alert("สมัครสมาชิกเรียบร้อยแล้ว กรุณาเข้าสู่ระบบ");
+        bootstrap.Modal.getInstance(document.getElementById("registerModal")).hide();
+        registerForm.reset();
+      });
+      
+      loginForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        hideError(loginError);
+        
+        const email = document.getElementById("loginEmail").value.trim();
+        const password = document.getElementById("loginPassword").value;
+        
+        // ตรวจสอบความถูกต้องของข้อมูล
+        if (!validateEmail(email)) {
+          showError(loginError, "รูปแบบอีเมลไม่ถูกต้อง");
+          return;
+        }
+        
+        if (!password) {
+          showError(loginError, "กรุณากรอกรหัสผ่าน");
+          return;
+        }
+        
+        let users = JSON.parse(localStorage.getItem("users")) || [];
+        let user = users.find((u) => u.email === email && u.password === password);
+        if (!user) {
+          showError(loginError, "อีเมลหรือรหัสผ่านไม่ถูกต้อง");
+          return;
+        }
+        
+        localStorage.setItem("user", JSON.stringify(user));
+        alert("เข้าสู่ระบบสำเร็จ");
+        bootstrap.Modal.getInstance(document.getElementById("loginModal")).hide();
+        loginForm.reset();
+        updateUIForLoggedInUser();
+      });
+      
+      function updateUIForLoggedInUser() {
+        let user = JSON.parse(localStorage.getItem("user"));
+        if (user) {
+          authButtons.classList.add("d-none");
+          welcomeMsg.classList.remove("d-none");
+          welcomeMsg.innerHTML = `<i class="bi bi-person-circle"></i> ยินดีต้อนรับ, ${user.name}`;
+          userMenu.classList.remove("d-none");
+          userMenu.innerHTML = `
+                <button id="historyBtn" class="btn btn-outline-custom btn-custom"><i class="bi bi-clock-history"></i> ประวัติการจอง</button>
+                <button id="logoutBtn" class="btn btn-outline-custom btn-custom"><i class="bi bi-box-arrow-right"></i> ออกจากระบบ</button>
+            `;
+          document.getElementById("logoutBtn").addEventListener("click", () => {
+            localStorage.removeItem("user");
+            location.reload();
+          });
+          document.getElementById("historyBtn").addEventListener("click", () => {
+            showBookingHistory();
+          });
+        } else {
+          authButtons.classList.remove("d-none");
+          welcomeMsg.classList.add("d-none");
+          userMenu.classList.add("d-none");
+          userMenu.innerHTML = "";
+        }
+      }
+      
+      bookingForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        hideError(bookingError);
+        
+        if (!roomToBook) {
+          showError(bookingError, "เกิดข้อผิดพลาด: ไม่มีห้องที่เลือกจอง");
+          return;
+        }
+        
+        const customerName = document.getElementById("customerName").value.trim();
+        const customerPhone = document.getElementById("customerPhone").value.trim();
+        const checkInDate = new Date(document.getElementById("checkInDate").value);
+        const checkOutDate = new Date(document.getElementById("checkOutDate").value);
+        
+        // ตรวจสอบความถูกต้องของข้อมูล
+        if (!customerName) {
+          showError(bookingError, "กรุณากรอกชื่อผู้จอง");
+          return;
+        }
+        
+        if (!validatePhoneNumber(customerPhone)) {
+          showError(bookingError, "เบอร์โทรศัพท์ต้องเป็นตัวเลข 10 หลัก");
+          return;
+        }
+        
+        if (isNaN(checkInDate.getTime()) || isNaN(checkOutDate.getTime())) {
+          showError(bookingError, "กรุณาเลือกวันที่เช็คอินและเช็คเอาท์");
+          return;
+        }
+        
+        if (checkInDate >= checkOutDate) {
+          showError(bookingError, "วันที่เช็คเอาท์ต้องมากกว่าวันที่เช็คอิน");
+          return;
+        }
+        
+        // อัปเดตสถานะห้อง
+        const roomIndex = rooms.findIndex((r) => r.id === roomToBook.id);
+        if (roomIndex !== -1) {
+          rooms[roomIndex].status = "จองแล้ว";
+          localStorage.setItem("rooms", JSON.stringify(rooms));
+        }
+        
+        // คำนวณราคารวม
+        const diffTime = Math.abs(checkOutDate - checkInDate);
+        const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+        const totalPrice = diffDays * roomToBook.price;
+        
+        // บันทึกประวัติการจองลง Local Storage
+        let user = JSON.parse(localStorage.getItem("user"));
+        if (user) {
+          const bookingHistory = JSON.parse(localStorage.getItem("bookingHistory")) || [];
+          const bookingData = {
+            id: Date.now(), // เพิ่ม ID สำหรับระบุรายการจอง
+            userEmail: user.email,
+            customerName: customerName,
+            customerPhone: customerPhone,
+            roomName: roomToBook.name,
+            roomId: roomToBook.id,
+            checkIn: checkInDate.toISOString(),
+            checkOut: checkOutDate.toISOString(),
+            diffDays: diffDays,
+            totalPrice: totalPrice,
+            status: "active" // เพิ่มสถานะการจอง
+          };
+          
+          bookingHistory.push(bookingData);
+          localStorage.setItem("bookingHistory", JSON.stringify(bookingHistory));
+          
+          // ส่งข้อมูลไปยังแอดมิน
+          sendToAdmin('booking', bookingData);
+        }
+        
+        // สร้างใบเสร็จ
+        const receiptHTML = `
+          <div class="header-logo">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 0C5.372 0 0 5.372 0 12c0 6.628 5.372 12 12 12s12-5.372 12-12C24 5.372 18.628 0 12 0zm-1.2 17.4-4.8-4.8 1.68-1.68 3.12 3.12 7.44-7.44 1.68 1.68-9.12 9.12z"/></svg>
+            <h2>ใบเสร็จการจองห้องพัก</h2>
+          </div>
+          <p><strong>ชื่อผู้จอง:</strong> ${customerName} 
+            <svg class="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" >
+              <path d="M6 10.793l-3.146-3.147-.708.708L6 12.207l8-8-.708-.708z"/>
+            </svg>
+          </p>
+          <p><strong>เบอร์โทร:</strong> ${customerPhone} 
+            <svg class="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" >
+              <path d="M6 10.793l-3.146-3.147-.708.708L6 12.207l8-8-.708-.708z"/>
+            </svg>
+          </p>
+          <p><strong>ห้องที่จอง:</strong> ${roomToBook.name}
+            <svg class="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" >
+              <path d="M6 10.793l-3.146-3.147-.708.708L6 12.207l8-8-.708-.708z"/>
+            </svg>
+          </p>
+          <p><strong>วันที่เช็คอิน:</strong> ${checkInDate.toLocaleString('th-TH')}
+            <svg class="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" >
+              <path d="M6 10.793l-3.146-3.147-.708.708L6 12.207l8-8-.708-.708z"/>
+            </svg>
+          </p>
+          <p><strong>วันที่เช็คเอาท์:</strong> ${checkOutDate.toLocaleString('th-TH')}
+            <svg class="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" >
+              <path d="M6 10.793l-3.146-3.147-.708.708L6 12.207l8-8-.708-.708z"/>
+            </svg>
+          </p>
+          <p><strong>จำนวนคืน:</strong> ${diffDays} คืน
+            <svg class="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" >
+              <path d="M6 10.793l-3.146-3.147-.708.708L6 12.207l8-8-.708-.708z"/>
+            </svg>
+          </p>
+          <p><strong>ราคารวม:</strong> ${totalPrice.toLocaleString()} บาท
+            <svg class="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" >
+              <path d="M6 10.793l-3.146-3.147-.708.708L6 12.207l8-8-.708-.708z"/>
+            </svg>
+          </p>
+          <div class="footer-note">ขอบคุณที่ใช้บริการจองห้องพักกับเรา</div>
+        `;
+        receiptContent.innerHTML = receiptHTML;
+        receiptModal.show();
+        
+        // ปิด modal จองห้อง
+        bootstrap.Modal.getInstance(document.getElementById("bookingModal")).hide();
+        bookingForm.reset();
+        
+        // เรียก renderRooms ใหม่เพื่ออัปเดตสถานะห้อง
+        renderRooms();
+      });
+      
+      function showBookingHistory() {
+        const user = JSON.parse(localStorage.getItem("user"));
+        if (!user) {
+          alert("ไม่พบข้อมูลผู้ใช้");
+          return;
+        }
+        
+        const bookingHistory = JSON.parse(localStorage.getItem("bookingHistory")) || [];
+        const userBookings = bookingHistory.filter((b) => b.userEmail === user.email);
+        historyTableBody.innerHTML = "";
+        
+        if (userBookings.length > 0) {
+          userBookings.forEach((booking) => {
+            const row = document.createElement("tr");
+            // ตรวจสอบว่าสามารถยกเลิกการจองได้หรือไม่ (เช็คจากวันที่เช็คอิน)
+            const checkInDate = new Date(booking.checkIn);
+            const currentDate = new Date();
+            const canCancel = checkInDate > currentDate && booking.status === "active";
+            
+            row.innerHTML = `
+                  <td>${booking.roomName}</td>
+                  <td>${new Date(booking.checkIn).toLocaleString('th-TH')}</td>
+                  <td>${booking.diffDays} คืน</td>
+                  <td>${booking.totalPrice.toLocaleString()} บาท</td>
+                  <td>
+                    ${canCancel ? 
+                      `<button class="btn-cancel" data-id="${booking.id}" data-room="${booking.roomName}" data-roomid="${booking.roomId}">
+                        <i class="bi bi-x-circle"></i> ยกเลิก
+                      </button>` : 
+                      '<span class="text-muted">ไม่สามารถยกเลิกได้</span>'
+                    }
+                  </td>
+              `;
+            historyTableBody.appendChild(row);
+          });
+          
+          // เพิ่ม event listener สำหรับปุ่มยกเลิก
+          document.querySelectorAll(".btn-cancel").forEach(btn => {
+            btn.addEventListener("click", function() {
+              const bookingId = this.getAttribute("data-id");
+              const roomName = this.getAttribute("data-room");
+              const roomId = parseInt(this.getAttribute("data-roomid"));
+              
+              // หาข้อมูลการจองที่ต้องการยกเลิก
+              const bookingHistory = JSON.parse(localStorage.getItem("bookingHistory")) || [];
+              bookingToCancel = bookingHistory.find(b => b.id == bookingId);
+              
+              if (bookingToCancel) {
+                cancelRoomName.textContent = roomName;
+                confirmCancelModal.show();
+              }
+            });
+          });
+        } else {
+          historyTableBody.innerHTML = `<tr><td colspan="5" class="text-center">ไม่พบประวัติการจอง</td></tr>`;
+        }
+        
+        historyModal.show();
+      }
+      
+      // ฟังก์ชันยกเลิกการจอง
+      confirmCancelBtn.addEventListener("click", function() {
+        if (!bookingToCancel) return;
+        
+        // อัปเดตสถานะการจองเป็น "cancelled"
+        const bookingHistory = JSON.parse(localStorage.getItem("bookingHistory")) || [];
+        const bookingIndex = bookingHistory.findIndex(b => b.id === bookingToCancel.id);
+        
+        if (bookingIndex !== -1) {
+          bookingHistory[bookingIndex].status = "cancelled";
+          bookingHistory[bookingIndex].cancelledBy = "customer";
+          bookingHistory[bookingIndex].cancelledAt = new Date().toISOString();
+          localStorage.setItem("bookingHistory", JSON.stringify(bookingHistory));
+          
+          // อัปเดตสถานะห้องเป็น "ว่าง"
+          const rooms = JSON.parse(localStorage.getItem("rooms")) || [];
+          const roomIndex = rooms.findIndex(r => r.id === bookingToCancel.roomId);
+          if (roomIndex !== -1) {
+            rooms[roomIndex].status = "ว่าง";
+            localStorage.setItem("rooms", JSON.stringify(rooms));
+          }
+          
+          // ส่งข้อมูลไปยังแอดมิน
+          sendToAdmin('cancel', {
+            bookingId: bookingToCancel.id,
+            roomName: bookingToCancel.roomName,
+            roomId: bookingToCancel.roomId,
+            cancelledBy: "customer",
+            cancelledAt: new Date().toISOString()
+          });
+          
+          // แสดงข้อความสำเร็จ
+          showSuccess(`ยกเลิกการจองห้อง ${bookingToCancel.roomName} เรียบร้อยแล้ว`);
+          
+          // ปิด modal
+          confirmCancelModal.hide();
+          
+          // รีเฟรชข้อมูล
+          renderRooms();
+          showBookingHistory();
+          
+          // รีเซ็ตค่าตัวแปร
+          bookingToCancel = null;
+        }
+      });
+      
+      document.getElementById("closeReceiptBtn").addEventListener("click", () => {
+        receiptModal.hide();
+      });
+      
+      document.getElementById("closeReceiptBtn2").addEventListener("click", () => {
+        receiptModal.hide();
+      });
+      
+      document.getElementById("printReceiptBtn").addEventListener("click", () => {
+        const printWindow = window.open("", "PRINT", "width=600,height=600");
+        printWindow.document.write(`
+          <html lang="th">
+          <head>
+            <title>พิมพ์ใบเสร็จ</title>
+            <style>
+              @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap');
+              body { 
+                font-family: "Sarabun", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; 
+                padding: 20px; 
+                background: #f9f9f9;
+              }
+              .receipt-container {
+                max-width: 600px;
+                margin: 0 auto;
+                background: white;
+                padding: 20px;
+                border-radius: 10px;
+                box-shadow: 0 0 10px rgba(0,0,0,0.1);
+              }
+              p { 
+                font-size: 1.1rem; 
+                margin: 10px 0; 
+              }
+              strong { 
+                color: #8e2de2; 
+                display: inline-block; 
+                width: 160px; 
+              }
+              svg.checkmark { 
+                width: 16px; 
+                height: 16px; 
+                fill: #28a745; 
+                margin-left: 10px; 
+                vertical-align: middle; 
+              }
+              .header-logo { 
+                text-align: center; 
+                margin-bottom: 1rem; 
+                display: flex;
+                justify-content: center;
+                align-items: center;
+              }
+              .header-logo svg { 
+                width: 48px; 
+                height: 48px; 
+                fill: #8e2de2; 
+                vertical-align: middle; 
+                margin-right: 15px;
+              }
+              .header-logo h2 {
+                margin: 0;
+                color: #8e2de2;
+                font-size: 1.8rem;
+              }
+              .footer-note { 
+                text-align: center; 
+                margin-top: 20px; 
+                color: #666; 
+                font-size: 1rem;
+                font-style: italic;
+                border-top: 1px solid #ddd;
+                padding-top: 15px;
+              }
+              @media print {
+                body { background: white; }
+                .receipt-container { box-shadow: none; }
+              }
+            </style>
+          </head>
+          <body>
+            <div class="receipt-container">
+              ${receiptContent.innerHTML}
+            </div>
+            <script>
+              window.onload = function() { 
+                setTimeout(function() {
+                  window.print(); 
+                  window.close(); 
+                }, 500);
+              };
+            <\/script>
+          </body>
+          </html>
+        `);
+        printWindow.document.close();
+      });
+      
+      updateUIForLoggedInUser();
+      renderRooms();
+    </script>
+  </body>
+</html>
